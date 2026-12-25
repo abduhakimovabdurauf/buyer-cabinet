@@ -12,7 +12,6 @@ interface Props {
 
 export function SummaryPanel({ view, invoice }: Props) {
   const { buyerAction, payment } = view.state
-  const unpricedCount = view.unpricedIds.length
 
   return (
     <section aria-label="Что нужно от вас и сумма" className="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -25,15 +24,18 @@ export function SummaryPanel({ view, invoice }: Props) {
       <div className="rounded-2xl p-4 border border-gray-200 flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-gray-500">
-            Сумма за {view.pricedCount} из {view.totalCount} товаров
+            Сумма по {view.pricedCount} оценённым позициям
           </h2>
           <span className="inline-flex items-center justify-center rounded-lg px-2 py-0.5 text-xs font-bold bg-gray-100">
             {PAYMENT_LABELS[payment]}
           </span>
         </div>
         <p className="text-2xl font-bold tabular-nums">{formatRubles(view.totalKopecks)}</p>
-        {unpricedCount > 0 && (
-          <p>Сумма изменится, когда найдём остальное. Осталось найти: {unpricedCount}.</p>
+        {view.unpricedIds.length > 0 && (
+          <p>
+            Сумма ещё изменится: в неё не входит позиция {view.unpricedIds.join(', ')}. Когда подберём
+            товар, добавим его стоимость.
+          </p>
         )}
         <a
           href={invoiceHref(invoice, import.meta.env.BASE_URL)}

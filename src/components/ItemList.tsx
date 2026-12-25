@@ -65,9 +65,11 @@ function ItemRow({ item, unmatched }: RowProps) {
   const quantity = formatQuantity(item.quantity, item.unit)
 
   return (
-    <article aria-label={`Товар ${item.id}`} className="p-4 flex flex-col gap-2">
+    <article aria-label={`Позиция ${item.id}`} className="p-4 flex flex-col gap-2">
       <div className="flex items-start justify-between gap-4">
-        <h3 className="flex-1 min-w-0 font-bold break-words">{item.clientName}</h3>
+        <h3 className="flex-1 min-w-0 font-bold break-words">
+          {item.id}. {item.clientName}
+        </h3>
         <div className="shrink-0 font-bold tabular-nums">
           {offer ? formatRubles(offer.lineTotalKopecks) : <UnmatchedStatus text={unmatched.status} />}
         </div>
