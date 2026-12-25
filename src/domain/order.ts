@@ -1,6 +1,6 @@
 import type { Invoice, Offer, Order, OrderItem, Payer } from './types'
 
-/** Форма order.json: у неподобранной позиции поля поставщика равны null. */
+/** Форма order.json и ответа API: у неподобранной позиции поля поставщика равны null. */
 interface OrderItemJson {
   id: number
   clientName: string
@@ -11,9 +11,11 @@ interface OrderItemJson {
   unitPriceKopecks: number | null
   lineTotalKopecks: number | null
   shippingEta: string | null
+  /** Чем предложение отличается от заявки. */
+  note?: string | null
 }
 
-interface OrderJson {
+export interface OrderJson {
   number: string
   payer: Payer
   invoice: Invoice
@@ -47,6 +49,7 @@ export function toOrder(json: OrderJson): Order {
       quantity: item.quantity,
       unit: item.unit,
       offer: toOffer(item),
+      note: item.note ?? null,
     })),
   }
 }

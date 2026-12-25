@@ -1,4 +1,3 @@
-import { ITEM_NOTES } from '../data/itemNotes'
 import { sumOffersKopecks } from './order'
 import { ORDER_STATES, STEPS } from './orderStates'
 import type { OrderStateConfig, OrderStateId, StepId } from './orderStates'
@@ -14,15 +13,10 @@ export interface StepView {
   status: StepStatus
 }
 
-export interface ItemView extends OrderItem {
-  /** Чем предложение отличается от заявки. */
-  note: string | null
-}
-
 export interface OrderView {
   state: OrderStateConfig
   steps: StepView[]
-  items: ItemView[]
+  items: OrderItem[]
   pricedCount: number
   totalCount: number
   totalKopecks: number
@@ -47,7 +41,7 @@ export function createOrderView(order: Order, stateId: OrderStateId): OrderView 
   return {
     state,
     steps: toSteps(state.step),
-    items: order.items.map((item) => ({ ...item, note: ITEM_NOTES[item.id] ?? null })),
+    items: order.items,
     pricedCount: order.items.length - unpricedIds.length,
     totalCount: order.items.length,
     totalKopecks: sumOffersKopecks(order.items),

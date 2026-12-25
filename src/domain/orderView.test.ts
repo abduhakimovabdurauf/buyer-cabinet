@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
+import { loadOrder } from '../api/loadOrder'
 import orderJson from '../data/order.json'
-import { toOrder } from './order'
 import { createOrderView } from './orderView'
 
-describe('createOrderView: matching', () => {
-  const view = createOrderView(toOrder(orderJson), 'matching')
+describe('createOrderView: matching', async () => {
+  const view = createOrderView(await loadOrder(undefined), 'matching')
 
   it('считает подобранные позиции так же, как order.json', () => {
     expect(view.pricedCount).toBe(orderJson.processedCount)

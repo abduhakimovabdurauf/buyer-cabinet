@@ -1,11 +1,12 @@
 import { useState } from 'react'
-import type { ItemView, OrderView } from '../domain/orderView'
+import type { OrderView } from '../domain/orderView'
+import type { OrderItem } from '../domain/types'
 import { formatQuantity, formatRubles } from '../lib/format'
 import { UnmatchedStatus } from './UnmatchedStatus'
 
 type Filter = 'all' | 'found' | 'searching'
 
-const MATCHES: Record<Filter, (item: ItemView) => boolean> = {
+const MATCHES: Record<Filter, (item: OrderItem) => boolean> = {
   all: () => true,
   found: (item) => item.offer !== null,
   searching: (item) => item.offer === null,
@@ -55,7 +56,7 @@ export function ItemList({ view }: { view: OrderView }) {
 }
 
 interface RowProps {
-  item: ItemView
+  item: OrderItem
   unmatched: OrderView['state']['unmatchedItem']
 }
 

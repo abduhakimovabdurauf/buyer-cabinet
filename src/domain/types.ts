@@ -17,6 +17,8 @@ export interface OrderItem {
   quantity: number
   unit: string
   offer: Offer | null
+  /** Чем предложение отличается от заявки. */
+  note: string | null
 }
 
 export interface Payer {
