@@ -9,6 +9,8 @@ export type StepStatus = 'done' | 'current' | 'upcoming'
 export interface StepView {
   id: StepId
   title: string
+  /** Что происходит на этапе, словами для покупателя. */
+  description: string
   status: StepStatus
 }
 

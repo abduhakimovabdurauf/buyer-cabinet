@@ -4,11 +4,11 @@
  */
 
 export const STEPS = [
-  { id: 'accepted', title: 'Принята' },
-  { id: 'matching', title: 'Подбор' },
-  { id: 'invoice', title: 'Счёт' },
-  { id: 'preparing', title: 'Подготовка' },
-  { id: 'shipped', title: 'Отгрузка' },
+  { id: 'accepted', title: 'Принята', description: 'Мы получили вашу заявку и взяли её в работу.' },
+  { id: 'matching', title: 'Подбор', description: 'Ищем для вас товары и цены у поставщиков.' },
+  { id: 'invoice', title: 'Счёт', description: 'Вы получите окончательный счёт. На этом этапе заказ нужно оплатить.' },
+  { id: 'preparing', title: 'Подготовка', description: 'После оплаты подготовим ваш заказ.' },
+  { id: 'shipped', title: 'Отгрузка', description: 'Отгрузим готовый заказ.' },
 ] as const
 
 export type StepId = (typeof STEPS)[number]['id']
@@ -43,8 +43,8 @@ export const DEFAULT_STATE_ID: OrderStateId = 'matching'
 export const ORDER_STATES: Record<OrderStateId, OrderStateConfig> = {
   matching: {
     title: 'Подбираем товары',
-    now: 'По готовым позициям уже есть цены и сроки отгрузки, они в списке ниже. Для остальных ищем товар у поставщиков.',
-    next: 'Когда закончим подбор, обновим сумму и подготовим окончательный счёт. Если подходящего товара не найдётся, спросим, как поступить с этой позицией.',
+    now: 'Ищем для вас товары у поставщиков. Готовые цены уже есть в списке ниже.',
+    next: 'Пришлём окончательный счёт. Если что-то не найдём, спросим, как поступить.',
     buyerAction: {
       summary: 'Пока ничего',
       details: 'Оплачивать рано: дождитесь окончательного счёта.',
