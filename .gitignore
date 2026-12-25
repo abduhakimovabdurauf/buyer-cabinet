@@ -1,0 +1,14 @@
+# Исходные материалы задания лежат только локально.
+# Ведущий слэш обязателен: без него правило скрыло бы и public/materials/ со счётом.
+/materials/
+
+node_modules
+dist
+*.local
+*.log
+.env*
+.vercel
+.DS_Store
+.idea
+.vscode/*
+!.vscode/extensions.json
